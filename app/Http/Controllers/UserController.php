@@ -45,9 +45,25 @@ class UserController extends Controller
     }
     public function loginAction(Request $request)
     {
-        if (Auth::attempt($request->only('email', 'password'))) {
-          
-            return redirect()->route('post.index');
-        }
+        $validator = Validator::make($request->all(), [
+           
+            'email' => 'required',
+            'password' => 'required',
+
+        ]);
+           if ($validator->fails()) {
+                return redirect()->route('login')
+                ->withErrors($validator)
+                ->withInput();
+           } else {
+
+               if (Auth::attempt($request->only('email', 'password'))) {
+                 
+                   return redirect()->route('post.index');
+               }else {
+                   return redirect()->route('login')->with('errormsg','Invalid Credential');
+               }
+           }
+
     }
 }
