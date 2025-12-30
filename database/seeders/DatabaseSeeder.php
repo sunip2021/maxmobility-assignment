@@ -23,5 +23,6 @@ class DatabaseSeeder extends Seeder
             'password'=>Hash::make(123)
         ]);
          Post::factory(5)->create();
+         $this->call(RoleSeeder::class);
     }
 }
