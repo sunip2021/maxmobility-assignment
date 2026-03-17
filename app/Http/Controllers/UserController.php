@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreUser;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,21 +20,9 @@ class UserController extends Controller
     {
         return view('register');
     }
-    public function saveUser(Request $request)
+    public function saveUser(StoreUser $request)
     {
-
-        $validator = Validator::make($request->all(), [
-            'name' => 'required',
-            'email' => 'required|email|unique:users',
-            'password' => 'required|confirmed',
-
-        ]);
-        if ($validator->fails()) {
-
-            return redirect()->route('employee.create')
-                ->withErrors($validator)
-                ->withInput();
-        } else {
+      
             $data['name'] = $request->name;
             $data['email'] = $request->email;
             $data['password'] = Hash::make($request->password);
@@ -41,7 +30,7 @@ class UserController extends Controller
 
             User::create($data);
             return redirect()->route('login');
-        }
+        
     }
     public function loginAction(Request $request)
     {
